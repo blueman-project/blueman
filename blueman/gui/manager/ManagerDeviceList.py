@@ -68,6 +68,7 @@ class ManagerDeviceList(DeviceList):
             {"id": "trusted", "type": bool},  # used for quick access instead of device.GetProperties
             {"id": "objpush", "type": bool},  # used to set Send File button
             {"id": "battery", "type": float},
+            {"id": "battery_text", "type": str},
             {"id": "rssi", "type": float},
             {"id": "tpl", "type": float},
             {"id": "cell_fader", "type": CellFade},
@@ -76,6 +77,13 @@ class ManagerDeviceList(DeviceList):
             {"id": "blocked", "type": bool}
         ]
         super().__init__(adapter, tabledata)
+        battery_column = self.view_columns["battery_pb"]
+        percentage = Gtk.CellRendererText()
+        percentage.set_property("xalign", 1.0)
+        battery_column.pack_start(percentage, False)
+        battery_column.reorder(percentage, 0)
+        battery_column.add_attribute(percentage, "text", self.list_col_order["battery_text"])
+
         self.set_name("ManagerDeviceList")
         self.set_headers_visible(False)
         self.props.has_tooltip = True
@@ -496,13 +504,18 @@ class ManagerDeviceList(DeviceList):
             self.set(tree_iter, blocked=value)
 
     def _update_power_levels(self, tree_iter: Gtk.TreeIter, device: Device, cinfo: conn_info) -> None:
-        row = self.get(tree_iter, "cell_fader", "battery", "rssi", "lq", "tpl")
+        row = self.get(tree_iter, "cell_fader", "battery", "battery_text", "rssi", "tpl")
 
         bars = {}
 
         obj_path = device.get_object_path()
         if obj_path in self._batteries:
             bars["battery"] = self._batteries[obj_path]["Percentage"]
+            text = f"{bars['battery']}%"
+            if text != row["battery_text"]:
+                self.set(tree_iter, battery_text=text)
+        elif row["battery_text"]:
+            self.set(tree_iter, battery_text=None, battery=0, battery_pb=None)
 
         # cinfo init may fail for bluetooth devices version 4 and up
         # FIXME Workaround is horrible and we should show something better
@@ -526,6 +539,9 @@ class ManagerDeviceList(DeviceList):
 
         for (name, perc) in bars.items():
             if round(row[name], -1) != round(perc, -1):
+                if name == "battery" and round(perc, -1) == 0:
+                    self.set(tree_iter, battery=perc, battery_pb=None)
+                    continue
                 path = PIXMAP_PATH / f"blueman-{name}-{int(round(perc, -1))}.png"
                 icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(path.as_posix(), w, h, True)
                 self.set(tree_iter, **{name: perc, f"{name}_pb": icon})
@@ -535,7 +551,7 @@ class ManagerDeviceList(DeviceList):
         if row["battery"] == row["rssi"] == row["tpl"] == 0:
             return
 
-        self.set(tree_iter, battery=0, rssi=0, tpl=0)
+        self.set(tree_iter, battery=0, battery_text=None, rssi=0, tpl=0)
         self._prepare_fader(row["cell_fader"], lambda: self.set(tree_iter, battery_pb=None, rssi_pb=None,
                                                                 tpl_pb=None)).animate(start=1.0, end=0.0, duration=400)
 
@@ -597,15 +613,15 @@ class ManagerDeviceList(DeviceList):
 
             lines = [_("<b>Connected</b>")]
 
-            battery = self.get(tree_iter, "battery")["battery"]
+            battery = self.get(tree_iter, "battery_text")["battery_text"]
             rssi = self.get(tree_iter, "rssi")["rssi"]
             tpl = self.get(tree_iter, "tpl")["tpl"]
 
-            if battery != 0:
+            if battery:
                 if path[1] == self.view_columns["battery_pb"]:
-                    lines.append(f"<b>Battery: {int(battery)}%</b>")
+                    lines.append(f"<b>Battery: {battery}</b>")
                 else:
-                    lines.append(f"Battery: {int(battery)}%")
+                    lines.append(f"Battery: {battery}")
 
             if rssi != 0:
                 if rssi < 30:
