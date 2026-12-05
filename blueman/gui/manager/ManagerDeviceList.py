@@ -319,7 +319,11 @@ class ManagerDeviceList(DeviceList):
 
     def device_remove_event(self, object_path: ObjectPath) -> None:
         tree_iter = self.find_device_by_path(object_path)
-        assert tree_iter is not None
+        if tree_iter is None:
+            # Not in the list: it belongs to another adapter, or the list was
+            # already cleared because its adapter was removed first.
+            logging.debug(f"Device {object_path} not in list, nothing to remove")
+            return
 
         iter_set, _child_tree_iter = self.filter.convert_child_iter_to_iter(tree_iter)
         if iter_set:
