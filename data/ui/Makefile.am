@@ -4,6 +4,7 @@ ui_DATA =				\
 	adapters-tab.ui		\
 	applet-passkey.ui	\
 	manager-main.ui		\
+	manager-info.ui     \
 	services-network.ui \
 	services-transfer.ui	\
 	send-dialog.ui		\
