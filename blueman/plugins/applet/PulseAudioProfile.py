@@ -142,7 +142,7 @@ class AudioProfiles(AppletPlugin):
         self.generate_menu()
 
     def on_device_property_changed(self, path: str, key: str, value: Any) -> None:
-        if key == "Connected":
+        if key == "Connected" or key == "Alias":
             self.clear_menu()
             self.generate_menu()
 
