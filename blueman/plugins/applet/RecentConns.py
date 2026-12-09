@@ -3,7 +3,7 @@ from operator import itemgetter
 import html
 import time
 import logging
-from typing import cast, TypedDict
+from typing import Any, cast, TypedDict
 from collections.abc import Callable
 from blueman.bluemantyping import ObjectPath, BtAddress
 
@@ -88,13 +88,20 @@ class RecentConns(AppletPlugin, PowerStateListener):
 
     def on_manager_state_changed(self, state: bool) -> None:
         if state:
+            for device in self.parent.Manager.get_devices():
+                self._update_alias(device)
             self._rebuild()
         else:
             for mitem in self._mitems:
                 mitem.set_sensitive(False)
 
-    def on_device_created(self, path: str) -> None:
+    def on_device_created(self, path: ObjectPath) -> None:
+        self._update_alias(Device(obj_path=path))
         self._rebuild()
+
+    def on_device_property_changed(self, path: ObjectPath, key: str, value: Any) -> None:
+        if key == "Alias" and self._update_alias(Device(obj_path=path)):
+            self._rebuild()
 
     def on_device_removed(self, path: str) -> None:
         self._rebuild()
@@ -179,6 +186,24 @@ class RecentConns(AppletPlugin, PowerStateListener):
         item["mitem"] = mitem
 
         return mitem
+
+    def _update_alias(self, device: Device) -> bool:
+        try:
+            adapter = self.parent.Manager.get_adapter(device['Adapter'])
+        except DBusNoSuchAdapterError:
+            return False
+
+        stored_items = self.get_option("recent-connections")
+        changed = False
+        for i in stored_items:
+            if i["adapter"] == adapter["Address"] and i["address"] == device['Address'] \
+                    and i["alias"] != device.display_name:
+                i["alias"] = device.display_name
+                changed = True
+
+        if changed:
+            self.set_option("recent-connections", stored_items)
+        return changed
 
     def _rebuild_menu(self) -> None:
         menu: "Menu" = self.parent.Plugins.Menu
