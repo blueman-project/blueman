@@ -23,9 +23,7 @@ class MenuService(DbusService):
         self.add_method("Event", ("i", "s", "v", "u"), (), self._on_event)
         self.add_method("AboutToShow", ("i",), ("b",), lambda _: self._revision > self._revision_advertised)
 
-        self.add_method("GetGroupProperties", ("ai", "as"), ("a(ia{sv})",),
-                        lambda ids, props: [(idx, self._render_item(item)) for idx, item in self._iterate_items()
-                                            if idx in ids])
+        self.add_method("GetGroupProperties", ("ai", "as"), ("a(ia{sv})",), self._get_group_properties)
 
         self.add_signal("LayoutUpdated", ("u", "i"))
 
@@ -65,6 +63,11 @@ class MenuService(DbusService):
                      ) -> list[GLib.Variant]:
         return [GLib.Variant("(ia{sv}av)", (idx, self._render_item(item), submenu_callback(item, idx)))
                 for (idx, item) in items]
+
+    def _get_group_properties(self, ids: list[int], _property_names: list[str]
+                              ) -> list[tuple[int, dict[str, GLib.Variant]]]:
+        root = [(0, {'children-display': GLib.Variant("s", "submenu")})] if 0 in ids else []
+        return root + [(idx, self._render_item(item)) for idx, item in self._iterate_items() if idx in ids]
 
     def _iterate_items(self) -> Iterable[tuple[int, SubmenuItemDict]]:
         for item in self._items.values():
