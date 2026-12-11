@@ -2,6 +2,7 @@ from gettext import gettext as _
 import logging
 from collections.abc import Mapping, Sequence
 
+from blueman.bluemantyping import BtAddress
 from blueman.bluez.Device import Device
 from blueman.plugins.ManagerPlugin import ManagerPlugin
 from blueman.main.PulseAudioUtils import PulseAudioUtils, EventType
@@ -20,7 +21,7 @@ class PulseAudioProfile(ManagerPlugin, MenuItemsProvider):
     def on_load(self) -> None:
         self.devices: dict[str, CardInfo] = {}
 
-        self.deferred: list[Device] = []
+        self.deferred: list[BtAddress] = []
 
         pa = PulseAudioUtils()
         pa.connect("event", self.on_pa_event)
@@ -28,13 +29,13 @@ class PulseAudioProfile(ManagerPlugin, MenuItemsProvider):
 
     def on_pa_ready(self, _utils: PulseAudioUtils) -> None:
         logging.info("connected")
-        for dev in self.deferred:
-            self.regenerate_with_device(dev['Address'])
+        for bdaddr in self.deferred:
+            self.regenerate_with_device(bdaddr)
 
         self.deferred = []
 
     # updates all menu instances with the following device address
-    def regenerate_with_device(self, device_addr: str) -> None:
+    def regenerate_with_device(self, device_addr: BtAddress) -> None:
         for inst in ManagerDeviceMenu.__instances__:
             if inst.SelectedDevice['Address'] == device_addr and not inst.is_popup:
                 inst.generate()
@@ -49,7 +50,7 @@ class PulseAudioProfile(ManagerPlugin, MenuItemsProvider):
 
             if card["driver"] in drivers:
                 self.devices[card["proplist"]["device.string"]] = card
-                self.regenerate_with_device(card["proplist"]["device.string"])
+                self.regenerate_with_device(BtAddress(card["proplist"]["device.string"]))
 
         if event & EventType.CARD:
             logging.info("card")
@@ -62,22 +63,22 @@ class PulseAudioProfile(ManagerPlugin, MenuItemsProvider):
                 logging.info("add")
                 utils.get_card(idx, get_card_cb)
 
-    def query_pa(self, device: Device, item: Gtk.MenuItem) -> None:
+    def query_pa(self, bdaddr: BtAddress, item: Gtk.MenuItem) -> None:
         def list_cb(cards: Mapping[str, CardInfo]) -> None:
             for c in cards.values():
-                if c["proplist"]["device.string"] == device['Address']:
-                    self.devices[device['Address']] = c
-                    self.generate_menu(device, item)
+                if c["proplist"]["device.string"] == bdaddr:
+                    self.devices[bdaddr] = c
+                    self.generate_menu(bdaddr, item)
                     return
 
         pa = PulseAudioUtils()
         pa.list_cards(list_cb)
 
-    def on_selection_changed(self, item: Gtk.CheckMenuItem, device: Device, profile: str) -> None:
+    def on_selection_changed(self, item: Gtk.CheckMenuItem, bdaddr: BtAddress, profile: str) -> None:
         if item.get_active():
             pa = PulseAudioUtils()
 
-            c = self.devices[device['Address']]
+            c = self.devices[bdaddr]
 
             def on_result(res: int) -> None:
                 if not res:
@@ -85,8 +86,8 @@ class PulseAudioProfile(ManagerPlugin, MenuItemsProvider):
 
             pa.set_card_profile(c["index"], profile, on_result)
 
-    def generate_menu(self, device: Device, item: Gtk.MenuItem) -> None:
-        info = self.devices[device['Address']]
+    def generate_menu(self, bdaddr: BtAddress, item: Gtk.MenuItem) -> None:
+        info = self.devices[bdaddr]
         group: Sequence[Gtk.RadioMenuItem] = []
 
         sub = Gtk.Menu()
@@ -100,7 +101,7 @@ class PulseAudioProfile(ManagerPlugin, MenuItemsProvider):
                     i.set_active(True)
 
                 i.connect("toggled", self.on_selection_changed,
-                          device, profile["name"])
+                          bdaddr, profile["name"])
 
                 sub.append(i)
                 i.show()
@@ -124,16 +125,16 @@ class PulseAudioProfile(ManagerPlugin, MenuItemsProvider):
 
             pa = PulseAudioUtils()
             if not pa.connected:
-                self.deferred.append(device)
+                self.deferred.append(device["Address"])
                 return []
 
             item = create_menuitem(_("Audio Profile"), "audio-card-symbolic")
             item.props.tooltip_text = _("Select audio profile for PulseAudio")
 
             if not device['Address'] in self.devices:
-                self.query_pa(device, item)
+                self.query_pa(device["Address"], item)
             else:
-                self.generate_menu(device, item)
+                self.generate_menu(device["Address"], item)
 
         else:
             return []
