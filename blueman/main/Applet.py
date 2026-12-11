@@ -80,42 +80,66 @@ class BluemanApplet(Gtk.Application):
         self.manager_state = True
         self.plugin_run_state_changed = True
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_manager_state_changed(self.manager_state)
+            try:
+                plugin.on_manager_state_changed(self.manager_state)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod on_manager_state_changed for {plugin}")
 
     def _on_dbus_name_vanished(self, _connection: Gio.DBusConnection, name: str) -> None:
         logging.info(name)
         self.manager_state = False
         self.plugin_run_state_changed = True
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_manager_state_changed(self.manager_state)
+            try:
+                plugin.on_manager_state_changed(self.manager_state)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod _on_dbus_name_vanished for {plugin}")
 
     def _on_adapter_property_changed(self, _adapter: AnyAdapter, key: str, value: Any, path: ObjectPath) -> None:
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_adapter_property_changed(path, key, value)
+            try:
+                plugin.on_adapter_property_changed(path, key, value)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod _on_adapter_property_changed for {plugin}")
 
     def _on_device_property_changed(self, _device: AnyDevice, key: str, value: Any, path: ObjectPath) -> None:
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_device_property_changed(path, key, value)
+            try:
+                plugin.on_device_property_changed(path, key, value)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod _on_device_property_changed for {plugin}")
 
     def on_adapter_added(self, _manager: Manager, path: ObjectPath) -> None:
         logging.info(f"Adapter added {path}")
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_adapter_added(path)
+            try:
+                plugin.on_adapter_added(path)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod on_adapter_added for {plugin}")
 
     def on_adapter_removed(self, _manager: Manager, path: ObjectPath) -> None:
         logging.info(f"Adapter removed {path}")
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_adapter_removed(path)
+            try:
+                plugin.on_adapter_removed(path)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod on_adapter_removed for {plugin}")
 
     def on_device_created(self, _manager: Manager, path: ObjectPath) -> None:
         logging.info(f"Device created {path}")
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_device_created(path)
+            try:
+                plugin.on_device_created(path)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod on_device_created for {plugin}")
 
     def on_device_removed(self, _manager: Manager, path: ObjectPath) -> None:
         logging.info(f"Device removed {path}")
         for plugin in self.Plugins.get_loaded_plugins(AppletPlugin):
-            plugin.on_device_removed(path)
+            try:
+                plugin.on_device_removed(path)
+            except Exception:
+                logging.exception(f"Failed to run virtualmethod on_device_removed for {plugin}")
 
 
 class Plugins(PersistentPluginManager[AppletPlugin]):
