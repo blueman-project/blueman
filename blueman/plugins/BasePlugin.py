@@ -49,6 +49,9 @@ class BasePlugin:
 
         weakref.finalize(self, self._on_plugin_delete)
 
+    def __str__(self) -> str:
+        return self.__class__.__name__
+
     @classmethod
     def get_instance(cls: type[Self]) -> Self | None:
         return cls.__instance__
