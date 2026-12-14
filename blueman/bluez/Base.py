@@ -6,6 +6,7 @@ from gi.repository import Gio, GLib, GObject
 from gi.types import GObjectMeta
 from blueman.bluez.errors import parse_dbus_error, BluezDBusException
 import logging
+import weakref
 
 DBUS_TIMEOUT = 10 * 1_000
 
@@ -56,11 +57,23 @@ class Base(GObject.Object, metaclass=BaseMeta):
             None
         )
 
-        self.__proxy.connect("g-properties-changed", self._properties_changed)
+        owner = weakref.ref(self)
+
+        def on_properties_changed(proxy: Gio.DBusProxy, changed: GLib.Variant, invalidated: list[str]) -> None:
+            instance = owner()
+            if instance is not None:
+                instance._properties_changed(proxy, changed, invalidated)
+
+        self.__proxy.connect("g-properties-changed", on_properties_changed)
 
         self.__fallback = {'Icon': 'blueman', 'Class': 0, 'Appearance': 0}
 
         self.__variant_map = {str: 's', int: 'u', bool: 'b'}
+
+    @classmethod
+    def discard(cls, path: ObjectPath) -> None:
+        if hasattr(cls, "__instances__"):
+            cls.__instances__.pop(path, None)
 
     def _properties_changed(self, _proxy: Gio.DBusProxy, changed_properties: GLib.Variant,
                             invalidated_properties: list[str]) -> None:

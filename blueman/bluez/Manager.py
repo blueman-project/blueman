@@ -71,6 +71,7 @@ class Manager(GObject.GObject, metaclass=SingletonGObjectMeta):
             object_path = device_proxy.get_object_path()
             logging.debug(object_path)
             self.emit('device-removed', object_path)
+            Device.discard(ObjectPath(object_path))
 
     def _on_interface_added(self, _object_manager: Gio.DBusObjectManager, dbus_object: Gio.DBusObject,
                             _dbus_interface: Gio.DBusInterface) -> None:
