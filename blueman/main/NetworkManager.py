@@ -2,6 +2,7 @@ import gi
 import logging
 import uuid
 from collections.abc import Callable
+from typing import cast
 
 from blueman.bluemantyping import BtAddress
 from blueman.Service import Service
@@ -162,7 +163,6 @@ class NMPANConnection(NMConnectionBase):
     @property
     def connection_uuid(self) -> str:
         # PANU connections are automatically created so attempt to find it
-        res: str
         for conn in self.client.get_connections():
             bluetooth_setting = conn.get_setting_bluetooth()
             if bluetooth_setting is not None and bluetooth_setting.get_bdaddr() == self.bdaddr:
@@ -171,7 +171,7 @@ class NMPANConnection(NMConnectionBase):
                 break
         else:
             res = self.Config['nmpanuuid']
-        return res
+        return cast(str, res)
 
     def create_connection(self) -> None:
         conn = NM.SimpleConnection()
