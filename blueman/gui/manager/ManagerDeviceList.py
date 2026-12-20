@@ -319,16 +319,28 @@ class ManagerDeviceList(DeviceList):
 
     def device_remove_event(self, object_path: ObjectPath) -> None:
         tree_iter = self.find_device_by_path(object_path)
-        assert tree_iter is not None
+        if tree_iter is None:
+            return
 
         iter_set, _child_tree_iter = self.filter.convert_child_iter_to_iter(tree_iter)
         if iter_set:
+            # The path may be re-added while fading, so remove this exact row afterwards
+            row_ref = Gtk.TreeRowReference.new(self.liststore, self.liststore.get_path(tree_iter))
+            del self.path_to_row[object_path]
             row_fader = self.get(tree_iter, "row_fader")["row_fader"]
-            self._prepare_fader(row_fader, lambda: self.__fader_finished(object_path))
+            self._prepare_fader(row_fader, lambda: self.__fader_finished(row_ref))
             row_fader.animate(start=row_fader.get_state(), end=0.0, duration=400)
 
-    def __fader_finished(self, object_path: ObjectPath) -> None:
-        super().device_remove_event(object_path)
+    def __fader_finished(self, row_ref: Gtk.TreeRowReference) -> None:
+        tree_path = row_ref.get_path()
+        tree_iter = self.liststore.get_iter(tree_path) if tree_path is not None else None
+        if tree_iter is None:
+            return
+
+        if self.compare(self.selected(), tree_iter):
+            self.emit("device-selected", None, None)
+
+        self.delete(tree_iter)
 
     @staticmethod
     def make_caption(name: str, klass: str, address: BtAddress) -> str:
