@@ -1,6 +1,7 @@
 from collections import OrderedDict
 from typing import Union, TypeVar, Any
 from collections.abc import Iterable, Callable
+from gettext import gettext as _
 
 from gi.repository import Gio, GLib, Pango
 
@@ -97,7 +98,7 @@ class MenuService(DbusService):
 class StatusNotifierItemService(DbusService):
     Category = "Hardware"
     Id = "blueman"
-    Title = "blueman"
+    Title = _("Bluetooth")
     ItemIsMenu = False
 
     def __init__(self, tray: BluemanTray, icon_name: str) -> None:
