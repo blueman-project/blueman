@@ -1,5 +1,6 @@
 from typing import overload, cast, Protocol
 from collections.abc import Callable, Iterable
+from gettext import gettext as _
 
 import gi
 
@@ -57,7 +58,7 @@ class GtkStatusIcon(IndicatorInterface):
     def __init__(self, tray: BluemanTray, icon_name: str) -> None:
         self._on_activate = tray.activate_menu_item
         self.indicator = Gtk.StatusIcon(icon_name=icon_name)
-        self.indicator.set_title('blueman')
+        self.indicator.set_title(_("Bluetooth"))
         self.indicator.connect('popup-menu', self.on_popup_menu)
         self.indicator.connect('activate', lambda _status_icon: tray.activate_status_icon())
         self._tooltip_title = ""
