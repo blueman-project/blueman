@@ -64,7 +64,12 @@ class PowerManager(AppletPlugin, StatusIconProvider):
     def on_manager_state_changed(self, state: bool) -> None:
         if state:
             def timeout() -> bool:
-                self.request_power_state(self.get_adapter_state())
+                if self.parent.Manager.get_adapters():
+                    self.request_power_state(self.get_adapter_state())
+                else:
+                    # Nothing to turn off, and a request would make KillSwitch block every Bluetooth rfkill switch
+                    self.adapter_state = False
+                    self.update_power_state()
                 return False
 
             GLib.timeout_add(1000, timeout)
