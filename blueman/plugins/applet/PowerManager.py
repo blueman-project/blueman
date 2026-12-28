@@ -64,17 +64,18 @@ class PowerManager(AppletPlugin, StatusIconProvider):
     def on_manager_state_changed(self, state: bool) -> None:
         if state:
             def timeout() -> bool:
-                self.request_power_state(self.get_adapter_state())
+                state = self.get_adapter_state()
+                handlers = self.parent.Plugins.get_loaded_plugins(PowerStateHandler)
+                # Another powered adapter is no reason to lift a killswitch block
+                if not state or all(handler.on_power_state_query() == self.State.ON for handler in handlers):
+                    self.request_power_state(state)
                 return False
 
             GLib.timeout_add(1000, timeout)
 
     def get_adapter_state(self) -> bool:
         adapters = self.parent.Manager.get_adapters()
-        for adapter in adapters:
-            if not adapter["Powered"]:
-                return False
-        return bool(adapters)
+        return any(adapter["Powered"] for adapter in adapters)
 
     def set_adapter_state(self, state: bool) -> None:
         try:
