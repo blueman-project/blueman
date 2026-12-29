@@ -38,13 +38,15 @@
 # Andrei Stepanov <adem4ik@gmail.com>, 2023, 2024, 2026.
 # Denis Efremov <efremov.a.denis@gmail.com>, 2023.
 # Elena Mishina <lepata@basealt.ru>, 2024.
+# Alexander Berg <wehrwolfmann@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: blueman-project\n"
 "Report-Msgid-Bugs-To: https://github.com/blueman-project/blueman/issues\n"
 "POT-Creation-Date: 2024-12-03 18:48+0000\n"
-"PO-Revision-Date: 2026-02-15 14:09+0000\n"
-"Last-Translator: Andrei Stepanov <adem4ik@gmail.com>\n"
+"PO-Revision-Date: 2026-12-11 20:23+0000\n"
+"Last-Translator: Alexander Berg "
+"<wehrwolfmann@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/blueman/blueman/"
 "ru/>\n"
 "Language: ru\n"
@@ -54,7 +56,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/ui/adapters-tab.ui:30
 msgid "<b>Visibility Setting</b>"
@@ -134,7 +136,7 @@ msgstr "Скрыть _безымянные устройства"
 
 #: data/ui/manager-main.ui:172
 msgid "S_ort By"
-msgstr "C_ортировать по"
+msgstr "С_ортировать по"
 
 #: data/ui/manager-main.ui:182
 msgid "_Name"
@@ -154,7 +156,7 @@ msgstr "_Модули"
 
 #: data/ui/manager-main.ui:227 blueman/plugins/applet/StandardItems.py:59
 msgid "_Local Services"
-msgstr "Локальные службы"
+msgstr "_Локальные службы"
 
 #: data/ui/manager-main.ui:243 data/ui/manager-main.ui:267
 #: blueman/plugins/applet/StandardItems.py:65
@@ -185,7 +187,7 @@ msgstr "Сопряжение"
 
 #: data/ui/manager-main.ui:333 blueman/gui/manager/ManagerDeviceMenu.py:388
 msgid "Mark/Unmark this device as trusted"
-msgstr "Установить это устройство как Доверенное/Недоверенное"
+msgstr "Отметить устройство как доверенное или снять отметку"
 
 #. translators: toolbar item: keep it as short as possible
 #: data/ui/manager-main.ui:334 blueman/gui/manager/ManagerToolbar.py:39
@@ -213,11 +215,11 @@ msgstr "Отправить файл"
 
 #: data/ui/manager-main.ui:492
 msgid "Total data sent and rate of transmission"
-msgstr "Общий объём отправленных данных и скорости передачи"
+msgstr "Общий объём отправленных данных и скорость передачи"
 
 #: data/ui/manager-main.ui:534
 msgid "Total data received and rate of transmission"
-msgstr "Общий объём полученных данных и скорости приёма"
+msgstr "Общий объём полученных данных и скорость приёма"
 
 #: data/ui/manager-main.ui:585 data/ui/manager-main.ui:600
 msgid "Data activity indication"
@@ -320,7 +322,7 @@ msgstr ""
 
 #: data/ui/send-dialog.ui:71
 msgid "<b>To:</b>"
-msgstr "<b>В:</b>"
+msgstr "<b>Кому:</b>"
 
 #: data/ui/send-dialog.ui:109
 msgid "<b>File:</b>"
@@ -332,7 +334,7 @@ msgstr "Настройки"
 
 #: data/ui/applet-plugins-widget.ui:83
 msgid "Configure selected plugin's preferences"
-msgstr "Настроить выбранное расширение"
+msgstr "Настроить выбранный модуль"
 
 #: data/ui/applet-plugins-widget.ui:129
 msgid "Not specified"
@@ -407,7 +409,7 @@ msgstr "Отправить записку"
 
 #: blueman/main/Adapter.py:60
 msgid "Bluetooth needs to be turned on for the adapter manager to work"
-msgstr "Для работы менеджера Bluetooth адаптер должен быть включён"
+msgstr "Для работы менеджера адаптеров необходимо включить Bluetooth"
 
 #: blueman/main/Adapter.py:100 data/blueman-adapters.desktop.in:3
 msgid "Bluetooth Adapters"
@@ -557,15 +559,15 @@ msgstr "Введите PIN-код для аутентификации:"
 
 #: blueman/main/applet/BluezAgent.py:193
 msgid "Enter passkey for authentication:"
-msgstr "Введите код для авторизации:"
+msgstr "Введите ключ доступа для аутентификации:"
 
 #: blueman/main/applet/BluezAgent.py:204
 msgid "Pairing passkey for"
-msgstr "Сопряжение ключа с"
+msgstr "Ключ доступа для сопряжения с"
 
 #: blueman/main/applet/BluezAgent.py:215
 msgid "Pairing PIN code for"
-msgstr "Сопряжение ПИН-кода для"
+msgstr "PIN-код для сопряжения с"
 
 #: blueman/main/applet/BluezAgent.py:228
 msgid "Pairing request for:"
@@ -573,7 +575,7 @@ msgstr "Запрос сопряжения с:"
 
 #: blueman/main/applet/BluezAgent.py:231
 msgid "Confirm value for authentication:"
-msgstr "Подтвердите код авторизации:"
+msgstr "Подтвердите код для аутентификации:"
 
 #: blueman/main/applet/BluezAgent.py:232
 msgid "Confirm"
@@ -585,7 +587,7 @@ msgstr "Отклонить"
 
 #: blueman/main/applet/BluezAgent.py:260
 msgid "Authorization request for:"
-msgstr "Запрос авторизации с:"
+msgstr "Запрос авторизации от:"
 
 #: blueman/main/applet/BluezAgent.py:260
 msgid "Service:"
@@ -606,8 +608,8 @@ msgid ""
 "developers with the content of this message to our </b>\n"
 "<a href=\"http://github.com/blueman-project/blueman/issues\">website.</a>"
 msgstr ""
-"<b>Произошла ошибка при загрузке расширения. Пожалуйста, сообщите "
-"разработчикам содержимое этого сообщения на нашем </b>\n"
+"<b>Произошла ошибка при загрузке модуля. Пожалуйста, сообщите разработчикам "
+"содержимое этого сообщения на нашем </b>\n"
 "<a href=\"http://github.com/blueman-project/blueman/issues\">сайте.</a>"
 
 #: blueman/Functions.py:71
@@ -711,11 +713,11 @@ msgstr "Оптимальный"
 
 #: blueman/gui/manager/ManagerDeviceList.py:617
 msgid "Much"
-msgstr "Хорошо"
+msgstr "Сильный"
 
 #: blueman/gui/manager/ManagerDeviceList.py:619
 msgid "Too much"
-msgstr "Очень хорошо"
+msgstr "Слишком сильный"
 
 #: blueman/gui/manager/ManagerDeviceList.py:622
 #, python-format
@@ -725,7 +727,7 @@ msgstr "<b>Уровень принятого сигнала: %(rssi)u%%</b> <i>(
 #: blueman/gui/manager/ManagerDeviceList.py:625
 #, python-format
 msgid "Received Signal Strength: %(rssi)u%% <i>(%(rssi_state)s)</i>"
-msgstr "Сила принятого сигнала: %(rssi)u%% <i>(%(rssi_state)s)</i>"
+msgstr "Уровень принятого сигнала: %(rssi)u%% <i>(%(rssi_state)s)</i>"
 
 #: blueman/gui/manager/ManagerDeviceList.py:630
 msgid "Low"
@@ -1057,12 +1059,12 @@ msgstr "Недоступно"
 #: blueman/DeviceClass.py:82 blueman/DeviceClass.py:417 blueman/Sdp.py:123
 #: blueman/Sdp.py:164
 msgid "Headset"
-msgstr "Наушники"
+msgstr "Гарнитура"
 
 #. translators: device class
 #: blueman/DeviceClass.py:84 blueman/Sdp.py:145
 msgid "Handsfree"
-msgstr "Гарнитура"
+msgstr "Устройство громкой связи"
 
 #. translators: device class
 #: blueman/DeviceClass.py:88 blueman/DeviceClass.py:374
@@ -1122,12 +1124,12 @@ msgstr "Видеомонитор"
 #. translators: device class
 #: blueman/DeviceClass.py:110
 msgid "Video display and loudspeaker"
-msgstr "Видео дисплей и громкоговоритель"
+msgstr "Видеодисплей и громкоговоритель"
 
 #. translators: device class
 #: blueman/DeviceClass.py:112
 msgid "Video conferencing"
-msgstr "Видео-конференциальное"
+msgstr "Видеоконференцсвязь"
 
 #. translators: device class
 #: blueman/DeviceClass.py:116
@@ -1259,11 +1261,11 @@ msgstr "Блейд-сервер"
 
 #: blueman/DeviceClass.py:181
 msgid "Convertible"
-msgstr "Устройство со съёмной клавиатурой"
+msgstr "Трансформер"
 
 #: blueman/DeviceClass.py:182
 msgid "Detachable"
-msgstr "Трансформер"
+msgstr "Устройство со съёмной клавиатурой"
 
 #: blueman/DeviceClass.py:183
 msgid "IoT Gateway"
@@ -1275,7 +1277,7 @@ msgstr "Мини-ПК"
 
 #: blueman/DeviceClass.py:185
 msgid "Stick PC"
-msgstr "Одноплатный компьютер"
+msgstr "Компьютер-флешка"
 
 #: blueman/DeviceClass.py:186
 msgid "Generic Watch"
@@ -1379,7 +1381,7 @@ msgstr "Цифровая ручка"
 
 #: blueman/DeviceClass.py:212
 msgid "Barcode Scanner"
-msgstr "Сканер Штрихкода"
+msgstr "Сканер штрихкодов"
 
 #: blueman/DeviceClass.py:213
 msgid "Touchpad"
@@ -1487,7 +1489,7 @@ msgstr "Нажимная кнопка"
 
 #: blueman/DeviceClass.py:239
 msgid "Dial"
-msgstr "Набор"
+msgstr "Поворотный регулятор"
 
 #: blueman/DeviceClass.py:240
 msgid "Generic Network Device"
@@ -1963,7 +1965,7 @@ msgstr "Оконная занавеска"
 
 #: blueman/DeviceClass.py:365
 msgid "Exterior Shutter"
-msgstr "Экстерьерные шаттерсы"
+msgstr "Наружные ставни"
 
 #: blueman/DeviceClass.py:366
 msgid "Exterior Screen"
@@ -2315,23 +2317,23 @@ msgstr "Инвалидная коляска с приводом"
 
 #: blueman/DeviceClass.py:456
 msgid "Mobility Scooter"
-msgstr "Самокат"
+msgstr "Электроскутер для людей с ограниченной подвижностью"
 
 #: blueman/DeviceClass.py:457
 msgid "Generic Continuous Glucose Monitor"
-msgstr "Универсал. непрерывный монитор глюкозы"
+msgstr "Универсальный монитор глюкозы непрерывного действия"
 
 #: blueman/DeviceClass.py:458
 msgid "Generic Insulin Pump"
-msgstr "Универсал. инсулиновая помпа"
+msgstr "Универсальная инсулиновая помпа"
 
 #: blueman/DeviceClass.py:459
 msgid "Insulin Pump, durable pump"
-msgstr "Инсулиновый насос, прочный насос"
+msgstr "Инсулиновая помпа, многоразовая"
 
 #: blueman/DeviceClass.py:460
 msgid "Insulin Pump, patch pump"
-msgstr "Инсулиновый насос, пластырь"
+msgstr "Инсулиновая помпа, накладная (patch)"
 
 #: blueman/DeviceClass.py:461
 msgid "Insulin Pen"
@@ -2339,7 +2341,7 @@ msgstr "Инсулиновая ручка"
 
 #: blueman/DeviceClass.py:462
 msgid "Generic Medication Delivery"
-msgstr "Универсальная мед. доставка"
+msgstr "Универсальное устройство введения лекарств"
 
 #: blueman/DeviceClass.py:463
 msgid "Generic Spirometer"
@@ -2491,7 +2493,7 @@ msgstr "Передача данных через модем (DUN)"
 
 #: blueman/Sdp.py:119
 msgid "IrMC Sync"
-msgstr "Совмещение IrMC"
+msgstr "Синхронизация IrMC"
 
 #: blueman/Sdp.py:120
 msgid "OBEX Object Push"
@@ -2527,11 +2529,11 @@ msgstr "Расширенный звук"
 
 #: blueman/Sdp.py:129
 msgid "Remote Control"
-msgstr "Удаленный контроль"
+msgstr "Пульт дистанционного управления"
 
 #: blueman/Sdp.py:130
 msgid "Video Conferencing"
-msgstr "Видео-конференция"
+msgstr "Видеоконференция"
 
 #: blueman/Sdp.py:131
 msgid "Intercom"
@@ -2543,7 +2545,7 @@ msgstr "Факс"
 
 #: blueman/Sdp.py:133
 msgid "Headset Audio Gateway"
-msgstr "Звуковой шлюз наушников"
+msgstr "Аудиошлюз гарнитуры (Headset)"
 
 #: blueman/Sdp.py:134
 msgid "WAP"
@@ -2575,7 +2577,7 @@ msgstr "ReferencePrinting (BPP)"
 
 #: blueman/Sdp.py:141
 msgid "Imaging (BIP)"
-msgstr "Изображение (BIP)"
+msgstr "Передача изображений (BIP)"
 
 #: blueman/Sdp.py:142
 msgid "ImagingResponder (BIP)"
@@ -2591,7 +2593,7 @@ msgstr "ImagingReferencedObjects (BIP)"
 
 #: blueman/Sdp.py:146
 msgid "Handsfree Audio Gateway"
-msgstr "Аудиошлюз гарнитуры"
+msgstr "Аудиошлюз громкой связи (Handsfree)"
 
 #: blueman/Sdp.py:147
 msgid "DirectPrintingReferenceObjectsService (BPP)"
@@ -2787,7 +2789,7 @@ msgstr "Служба обновления эталонного времени"
 
 #: blueman/Sdp.py:196
 msgid "Next DST Change Service"
-msgstr "Следующий сервис DST"
+msgstr "Служба смены летнего времени"
 
 #: blueman/Sdp.py:197
 msgid "Glucose"
@@ -2795,7 +2797,7 @@ msgstr "Глюкоза"
 
 #: blueman/Sdp.py:198
 msgid "Health Thermometer"
-msgstr "Термометр здоровья"
+msgstr "Медицинский термометр"
 
 #: blueman/Sdp.py:199
 msgid "Device Information"
@@ -2807,7 +2809,7 @@ msgstr "Частота сердцебиения"
 
 #: blueman/Sdp.py:201
 msgid "Phone Alert Status Service"
-msgstr "Служба оповещения по телефону"
+msgstr "Служба состояния оповещений телефона"
 
 #: blueman/Sdp.py:202
 msgid "Battery Service"
@@ -2851,7 +2853,7 @@ msgstr "Местоположение и навигация"
 
 #: blueman/Sdp.py:212
 msgid "Environmental Sensing"
-msgstr "Экологическое зондирование"
+msgstr "Датчики окружающей среды"
 
 #: blueman/Sdp.py:213
 msgid "Body Composition"
@@ -2867,7 +2869,7 @@ msgstr "Весы"
 
 #: blueman/Sdp.py:216
 msgid "Bond Management"
-msgstr "Управление данными"
+msgstr "Управление привязками"
 
 #: blueman/Sdp.py:217
 msgid "Continuous Glucose Monitoring"
@@ -2879,7 +2881,7 @@ msgstr "Поддержка интернет-протокола"
 
 #: blueman/Sdp.py:219
 msgid "Indoor Positioning"
-msgstr "Внутреннее позиционирование"
+msgstr "Позиционирование в помещении"
 
 #: blueman/Sdp.py:220
 msgid "Pulse Oximeter"
@@ -2911,11 +2913,11 @@ msgstr "Вторичная служба"
 
 #: blueman/Sdp.py:227
 msgid "Include"
-msgstr "Включает"
+msgstr "Включение"
 
 #: blueman/Sdp.py:228
 msgid "Characteristic Declaration"
-msgstr "Характеристика декларации"
+msgstr "Объявление характеристики"
 
 #: blueman/Sdp.py:229
 msgid "Device Name"
@@ -2923,7 +2925,7 @@ msgstr "Имя устройства"
 
 #: blueman/Sdp.py:230
 msgid "Appearance"
-msgstr "Внешность"
+msgstr "Внешний вид"
 
 #: blueman/Sdp.py:231
 msgid "Peripheral Privacy Flag"
@@ -2979,7 +2981,7 @@ msgstr "Расширенные свойства характеристик"
 
 #: blueman/Sdp.py:244
 msgid "Characteristic User Description"
-msgstr "Характеристика описания пользователя"
+msgstr "Пользовательское описание характеристики"
 
 #: blueman/Sdp.py:245
 msgid "Client Characteristic Configuration"
@@ -2995,7 +2997,7 @@ msgstr "Формат представления характеристик"
 
 #: blueman/Sdp.py:248
 msgid "Characteristic Aggregate Format"
-msgstr "Характеристика совокупного формата"
+msgstr "Совокупный формат характеристики"
 
 #: blueman/Sdp.py:249
 msgid "Valid Range"
@@ -3011,7 +3013,7 @@ msgstr "Ссылка на отчет"
 
 #: blueman/Sdp.py:378
 msgid "Audio and input profiles"
-msgstr "Профили звука и подключения"
+msgstr "Профили звука и ввода"
 
 #: blueman/Sdp.py:380
 msgid "Proprietary"
@@ -3028,8 +3030,7 @@ msgstr "нет"
 #: blueman/plugins/manager/Info.py:60
 msgid "<big>Select row(s) and use <i>Control + C</i> to copy</big>"
 msgstr ""
-"<big>Выберите строку(и) и используйте <i>Control + C</i> чтобы скопировать</"
-"big>"
+"<big>Выберите строку(и) и нажмите <i>Control + C</i>, чтобы скопировать</big>"
 
 #: blueman/plugins/manager/Info.py:125
 msgid "_Info"
@@ -3050,7 +3051,7 @@ msgstr "Отправить текстовую записку"
 #: blueman/plugins/manager/PulseAudioProfile.py:86
 #, python-format
 msgid "Failed to change profile to %s"
-msgstr "Не удалось изменить профиль в %s"
+msgstr "Не удалось переключить профиль на %s"
 
 #: blueman/plugins/manager/PulseAudioProfile.py:132
 msgid "Audio Profile"
@@ -3183,7 +3184,7 @@ msgid ""
 "Provides support for Dial Up Networking (DUN) with ModemManager and "
 "NetworkManager"
 msgstr ""
-"Обеспечивает поддержку для Dial Up Networking (DUN) для ModemManager и "
+"Обеспечивает поддержку коммутируемого доступа (DUN) через ModemManager и "
 "NetworkManager"
 
 #: blueman/plugins/applet/RecentConns.py:44
@@ -3440,13 +3441,11 @@ msgstr ""
 
 #: blueman/plugins/applet/DiscvManager.py:26
 msgid "Discoverable timeout"
-msgstr "Время обнаружения"
+msgstr "Время видимости"
 
 #: blueman/plugins/applet/DiscvManager.py:27
 msgid "Amount of time in seconds discoverable mode will last"
-msgstr ""
-"Промежуток времени, в течение которого адаптер может обнаружить внешние "
-"устройства"
+msgstr "Продолжительность режима видимости в секундах"
 
 #: blueman/plugins/applet/DiscvManager.py:35
 #: blueman/plugins/applet/DiscvManager.py:126
@@ -3470,7 +3469,7 @@ msgstr "Видимый…"
 msgid ""
 "Provides a menu for the applet and an API for other plugins to manipulate it"
 msgstr ""
-"Предоставляет меню для апплета и API для других плагинов, позволяющее им "
+"Предоставляет меню апплета и API, с помощью которого другие модули могут им "
 "управлять"
 
 #: blueman/plugins/applet/PPPSupport.py:73
@@ -3526,12 +3525,12 @@ msgstr "Последовательный порт подключен"
 msgid ""
 "Serial port service on device <b>%s</b> now will be available via <b>%s</b>"
 msgstr ""
-"Служба последователного порта на устройстве <b>%s</b> теперь будет доступна "
+"Служба последовательного порта на устройстве <b>%s</b> теперь будет доступна "
 "через <b>%s</b>"
 
 #: blueman/plugins/applet/SerialManager.py:115
 msgid "Serial port connection script failed"
-msgstr "Подключение по последовательному порту не удалось"
+msgstr "Ошибка скрипта подключения последовательного порта"
 
 #: blueman/plugins/applet/SerialManager.py:116
 #, python-format
@@ -3597,7 +3596,7 @@ msgstr "Некорректный IP-адрес"
 #: blueman/plugins/services/Network.py:95
 #, python-format
 msgid "IP address conflicts with interface %s which has the same address"
-msgstr "IP-адрес несовместим с интерфейсом %s, который имеет такой же адрес"
+msgstr "IP-адрес конфликтует с интерфейсом %s, у которого такой же адрес"
 
 #: blueman/plugins/services/Network.py:103
 #, python-format
@@ -3606,9 +3605,9 @@ msgid ""
 "configuration  %s/%s\n"
 "This may cause incorrect network behavior"
 msgstr ""
-"IP-адрес пересекается с подсетью интерфейса %s, которая имеет следующую "
-"конфигурацию: %s/%s\n"
-"Это может привести к некорректному поведению сети"
+"IP-адрес пересекается с подсетью интерфейса %s, у которого следующая "
+"конфигурация: %s/%s\n"
+"Это может привести к некорректной работе сети"
 
 #: blueman/plugins/services/Network.py:228
 #: blueman/plugins/services/Network.py:237
@@ -3621,7 +3620,7 @@ msgstr "Передача"
 
 #: blueman/plugins/services/Transfer.py:26
 msgid "Applet's transfer service plugin is disabled"
-msgstr "Плагин сервиса передачи апплета отключён"
+msgstr "Модуль службы передачи файлов в апплете отключён"
 
 #: blueman/services/DialupNetwork.py:23
 msgid "Dialup Settings"

@@ -8,13 +8,15 @@
 # Alex Gabilondo <alexgabi@disroot.org>, 2022, 2023, 2024.
 # Alexander Gabilondo <alexgabi@openmailbox.org>, 2023, 2024, 2025.
 # Joseba <jansajansa45@gmail.com>, 2024.
+# Alexander Gabilondo <alexgab@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: blueman-project\n"
 "Report-Msgid-Bugs-To: https://github.com/blueman-project/blueman/issues\n"
 "POT-Creation-Date: 2024-12-03 18:48+0000\n"
-"PO-Revision-Date: 2025-06-30 11:00+0000\n"
-"Last-Translator: Alexander Gabilondo <alexgabi@openmailbox.org>\n"
+"PO-Revision-Date: 2026-12-27 14:03+0000\n"
+"Last-Translator: Alexander Gabilondo "
+"<alexgab@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/blueman/blueman/"
 "eu/>\n"
 "Language: eu\n"
@@ -22,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/ui/adapters-tab.ui:30
 msgid "<b>Visibility Setting</b>"
@@ -852,8 +854,8 @@ msgid ""
 "also unload <b>\"%(0)s\"</b>.\n"
 "Proceed?"
 msgstr ""
-"<b>\"%(0)s\"</b> plugina <b>%(1)s</b>ren menpekoa da. <b>%(1)s</b> "
-"deskargatzeak <b>\"%(0)s\"</b> ere deskargatuko du.\n"
+"<b>\"%(0)s\"</b> plugina <b>%(1)s</b>-ren menpekoa da. <b>%(1)s</b> "
+"deskargatzean <b>\"%(0)s\"</b> ere deskargatuko da. \n"
 "Jarraitu nahi duzu?"
 
 #: blueman/gui/applet/PluginDialog.py:241
@@ -1111,7 +1113,7 @@ msgstr "Seinalatzailea"
 #. translators: device class
 #: blueman/DeviceClass.py:132
 msgid "Display"
-msgstr "Pantaila"
+msgstr "Bistaratzea"
 
 #. translators: device class
 #: blueman/DeviceClass.py:134
@@ -3119,13 +3121,15 @@ msgstr "Sareko trafikoaren erabilera erakusten du"
 
 #: blueman/plugins/applet/StatusIcon.py:38
 msgid "Force symbolic status icons"
-msgstr ""
+msgstr "Behartu egoera sinbolikoko ikonoak"
 
 #: blueman/plugins/applet/StatusIcon.py:39
 msgid ""
 "When enabled this will force the use of a symbolic version of the blueman "
 "statusicon"
 msgstr ""
+"Gaituta dagoenean, blueman egoera ikonoaren bertsio sinboliko bat "
+"erabiltzera behartuko da"
 
 #: blueman/plugins/applet/StatusIcon.py:51
 #: blueman/plugins/applet/ShowConnected.py:80
@@ -3530,16 +3534,13 @@ msgid "Provides a StatusNotifierItem to show a statusicon"
 msgstr "StatusNotifierItem bat ematen du egoera-ikonoa erakusteko"
 
 #: blueman/plugins/applet/PulseAudioProfile.py:19
-#, fuzzy
-#| msgid "Adds standard menu items to the status icon menu"
 msgid "Adds audio profile selector to the status icon menu"
-msgstr "Menu-elementu estandarrak gehitzen ditu egoera-ikonoaren menuan"
+msgstr "Audio-profilaren hautatzailea gehitzen du egoera-ikonoaren menuan"
 
 #: blueman/plugins/applet/PulseAudioProfile.py:83
-#, fuzzy, python-format
-#| msgid "Audio Profile"
+#, python-format
 msgid "Audio Profiles for %s"
-msgstr "Audio profila"
+msgstr "%s-ren audio profila"
 
 #: blueman/plugins/services/Network.py:23
 msgid "Network"
