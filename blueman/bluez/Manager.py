@@ -73,18 +73,16 @@ class Manager(GObject.GObject, metaclass=SingletonGObjectMeta):
             self.emit('device-removed', object_path)
 
     def _on_interface_added(self, _object_manager: Gio.DBusObjectManager, dbus_object: Gio.DBusObject,
-                            _dbus_interface: Gio.DBusInterface) -> None:
+                            dbus_interface: Gio.DBusInterface) -> None:
         object_path = dbus_object.get_object_path()
-        battery = dbus_object.get_interface("org.bluez.Battery1")
-        if battery is not None:
+        if isinstance(dbus_interface, Gio.DBusProxy) and dbus_interface.get_interface_name() == "org.bluez.Battery1":
             logging.debug(f"Battery1 added to {object_path}")
             self.emit('battery-created', object_path)
 
     def _on_interface_removed(self, _object_manager: Gio.DBusObjectManager, dbus_object: Gio.DBusObject,
-                              _dbus_interface: Gio.DBusInterface) -> None:
+                              dbus_interface: Gio.DBusInterface) -> None:
         object_path = dbus_object.get_object_path()
-        battery = dbus_object.get_interface("org.bluez.Battery1")
-        if battery is not None:
+        if isinstance(dbus_interface, Gio.DBusProxy) and dbus_interface.get_interface_name() == "org.bluez.Battery1":
             logging.debug(f"Battery1 removed from {object_path}")
             self.emit('battery-removed', object_path)
 
